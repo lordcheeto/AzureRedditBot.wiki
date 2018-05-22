@@ -4,6 +4,10 @@ The initial v2.0.0 version on GitHub is ported largely unchanged from v1.1.0, wh
 
 There is no logic at the moment to handle exceptions, but it's been very stable. Over 1,300 invocations (4.5 days), there has been 1 failure—the first one. It failed because I set up continuous integration and started the function before updating the application settings.
 
+Using the following Application Insights query, here is the performance of this first version.
+
+`requests | where timestamp > ago(30d) | summarize count(), round(max(duration)), round(min(duration)), round(avg(duration)), round(percentile(duration, 50)), round(percentile(duration, 95)), round(stdev(duration)) by name, success`
+
 | name | success | count_ | max_duration | min_duration | avg_duration | percentile_duration_50 | percentile_duration_95 | stdev_duration |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
 | Monitor | TRUE | 1304 | 10624 | 1110 | 1583 | 1338 | 3032 | 685 | 
