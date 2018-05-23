@@ -13,3 +13,16 @@ Using the following Application Insights query, here is the performance of this 
 | Monitor | TRUE | 1304 | 10624 | 1110 | 1583 | 1338 | 3032 | 685 | 
 | Monitor | FALSE | 1 | 638 | 638 | 638 | 638 | 638 | 0 |
 
+# v.2.0.1
+
+User initialization is defered until necessary, and tables are bound to the function call.
+
+`requests | where timestamp > datetime(2018-05-23 2:43:00) | summarize count(), round(max(duration)), round(min(duration)), round(avg(duration)), round(percentile(duration, 50)), round(percentile(duration, 95)), round(stdev(duration)) by name, success`
+
+Currently filtering by the timestamp of the last update to analyze the performance impact of this version.
+
+| name | success | count_ | max_duration | min_duration | avg_duration | percentile_duration_50 | percentile_duration_95 | stdev_duration |
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| Monitor | TRUE | 235 | 5736 | 1059 | 1418 | 1246 | 2216 | 610 |
+
+The average execution time has gone down by about 10%. The 95th percentile sees a more generous reduction of 27%. 
