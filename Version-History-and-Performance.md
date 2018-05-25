@@ -23,6 +23,6 @@ Currently filtering by the timestamp of the last update to analyze the performan
 
 | name | success | count_ | max_duration | min_duration | avg_duration | percentile_duration_50 | percentile_duration_95 | stdev_duration |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| Monitor | TRUE | 235 | 5736 | 1059 | 1418 | 1246 | 2216 | 610 |
+| Monitor | TRUE | 660 | 6548 | 1023 | 1368 | 1230 | 2159 | 529 |
 
-The average execution time has gone down by about 10%. The 95th percentile sees a more generous reduction of 27%. 
+The average execution time has gone down by about 14%. The 95th percentile sees a more generous reduction of 29%. 
