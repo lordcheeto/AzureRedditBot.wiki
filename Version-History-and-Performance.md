@@ -14,16 +14,29 @@ on operation_Id
 | order by version
 ```
 
-#v2.0.1.0
-
-There was a major performance regression with this version. The cost of extra comments being processed was less than the cost of keeping track of the last update time.
-
 | version | name | success | count_ | max_duration | min_duration | avg_duration | percentile_duration_50 | percentile_duration_95 | stdev_duration |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| 2.0.1.0 | Monitor | TRUE | 317 | 4995 | 1426 | 1743 | 1636 | 2526 | 431 | 
+| 2.0.2.0 | Monitor | TRUE | 250 | 3870 | 1010 | 1260 | 1185 | 1669 | 283 | 
+| 2.0.2.0 | Monitor | FALSE | 26 | 2406 | 129 | 882 | 523 | 2348 | 730 | 
+| 2.0.1.1 | Monitor | TRUE | 238 | 6322 | 1285 | 1851 | 1690 | 2854 | 638 | 
+| 2.0.1.0 | Monitor | TRUE | 1280 | 4995 | 1388 | 1726 | 1635 | 2145 | 381 | 
 | 2.0.0.2 | Monitor | TRUE | 2428 | 11075 | 990 | 1294 | 1167 | 2040 | 496 | 
 |  | Monitor | TRUE | 2273 | 10624 | 1023 | 1511 | 1316 | 2914 | 625 | 
 |  | Monitor | FALSE | 1 | 638 | 638 | 638 | 638 | 638 | 0 |
+
+# v2.0.2.0
+
+This version removed the state table, retrieving new comments on the basis of the last execution time instead, available from the `TimerTrigger` object, with a configurable slack (defaults to 15 seconds). Wanted to avoid doing it this way, but this is more than adequate. Comments may be missed if the function is paused or errors out (e.g. Reddit API errors), but that hasn't been an issue thus far. If the state table is needed for something else in the future, this may be worth revisiting.
+
+There were a number of errors because the deployment was pushed with a bug regarding the name for the configurable slack variable. After correcting that, the performance has again trended downward.
+
+# v2.0.1.1
+
+This version made a minor change, accessing the state table query result directly, instead of through a dictionary. Slight regression in performance.
+
+# v2.0.1.0
+
+There was a major performance regression with this version. The cost of extra comments being processed was less than the cost of keeping track of the last update time.
 
 # v2.0.0.1
 
