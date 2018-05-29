@@ -24,6 +24,8 @@ on operation_Id
 |  | Monitor | TRUE | 2273 | 10624 | 1023 | 1511 | 1316 | 2914 | 625 | 
 |  | Monitor | FALSE | 1 | 638 | 638 | 638 | 638 | 638 | 0 |
 
+![Performance Graph](https://lordcheeto.blob.core.windows.net/github/images/AzureRedditBot-Graph-01.png)
+
 # v2.0.2.0
 
 This version removed the state table, retrieving new comments on the basis of the last execution time instead, available from the `TimerTrigger` object, with a configurable slack (defaults to 15 seconds). Wanted to avoid doing it this way, but this is more than adequate. Comments may be missed if the function is paused or errors out (e.g. Reddit API errors), but that hasn't been an issue thus far. If the state table is needed for something else in the future, this may be worth revisiting.
